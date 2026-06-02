@@ -1,0 +1,489 @@
+/* ========== ESTILOS ESPECÍFICOS PARA VISITAS ========== */
+
+.visitas-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.visita-card {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.visita-card:hover {
+    border-color: #d4c4b0;
+    box-shadow: 0 8px 20px rgba(139, 111, 71, 0.15);
+}
+
+.visita-card h3 {
+    color: #3d2817;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0e8e0;
+}
+
+.visita-card h3 svg {
+    color: #8b6f47;
+    flex-shrink: 0;
+}
+
+/* ========== FORMULARIOS ========== */
+
+.form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #3d2817;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid #d4c4b0;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #8b6f47;
+    box-shadow: 0 0 0 3px rgba(139, 111, 71, 0.1);
+    transform: translateY(-2px);
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: #8b6f47;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group input[readonly] {
+    background: #f5f1ed;
+    cursor: not-allowed;
+    color: #6b5444;
+}
+
+/* Efecto de campo requerido */
+.form-group input:required:invalid,
+.form-group select:required:invalid {
+    border-color: #d4c4b0;
+}
+
+.form-group input:required:valid,
+.form-group select:required:valid {
+    border-color: #4caf50;
+}
+
+/* ========== BOTONES ========== */
+
+.btn-primary {
+    background: linear-gradient(135deg, #8b6f47 0%, #6b5437 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-primary:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 111, 71, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: white;
+    color: #8b6f47;
+    border: 2px solid #8b6f47;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-secondary:hover {
+    background: #8b6f47;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(139, 111, 71, 0.3);
+}
+
+.btn-delete {
+    background: linear-gradient(135deg, #d4534f 0%, #b83835 100%);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-delete:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(212, 83, 79, 0.4);
+}
+
+/* ========== GRID DE PROGRAMACIÓN ========== */
+
+.programacion-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+    align-items: end;
+}
+
+/* ========== LISTA DE VISITAS ========== */
+
+.visitas-lista {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    margin-top: 2rem;
+}
+
+.visitas-lista h3 {
+    color: #3d2817;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0e8e0;
+}
+
+.visita-item {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f0e8e0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    transition: all 0.3s;
+    border-radius: 8px;
+}
+
+.visita-item:hover {
+    background: #faf8f5;
+    transform: translateX(5px);
+}
+
+.visita-item:last-child {
+    border-bottom: none;
+}
+
+.visita-fecha {
+    background: linear-gradient(135deg, #8b6f47 0%, #6b5437 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 80px;
+    box-shadow: 0 4px 8px rgba(139, 111, 71, 0.3);
+}
+
+.visita-fecha-dia {
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+}
+
+.visita-fecha-mes {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    opacity: 0.9;
+    margin-top: 0.3rem;
+    display: block;
+}
+
+.visita-info {
+    flex: 1;
+}
+
+.visita-info h4 {
+    color: #3d2817;
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.visita-info p {
+    color: #6b5444;
+    font-size: 0.95rem;
+    margin: 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.visita-actions {
+    text-align: right;
+}
+
+.visita-recaudacion {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.visita-recaudacion::before {
+    content: '💰';
+    margin-right: 0.3rem;
+}
+
+/* ========== ALERTAS ========== */
+
+.alert-success {
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #2e7d32;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #4caf50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+}
+
+.alert-success::before {
+    content: '✓';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #4caf50;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.mensaje-vacio {
+    text-align: center;
+    color: #8b7355;
+    padding: 3rem 2rem;
+    font-style: italic;
+}
+
+.mensaje-vacio::before {
+    content: '📋';
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* ========== ESTADÍSTICAS (OPCIONAL) ========== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stat-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(139, 111, 71, 0.2);
+}
+
+.stat-box-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-box-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #8b6f47;
+    margin-bottom: 0.3rem;
+}
+
+.stat-box-label {
+    color: #6b5444;
+    font-size: 0.9rem;
+}
+
+/* ========== ANIMACIONES ========== */
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1024px) {
+    .visitas-container {
+        gap: 1.5rem;
+    }
+
+    .programacion-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .programacion-grid .form-group:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .visitas-container {
+        grid-template-columns: 1fr;
+    }
+
+    .programacion-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .visita-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .visita-fecha {
+        margin: 0 auto;
+    }
+
+    .visita-info {
+        text-align: center;
+    }
+
+    .visita-actions {
+        text-align: center;
+    }
+
+    .visita-recaudacion {
+        font-size: 1.4rem;
+    }
+
+    .btn-delete {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .visita-card {
+        padding: 1.5rem;
+    }
+
+    .visitas-lista {
+        padding: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 0.75rem;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        padding: 0.85rem 1.5rem;
+    }
+
+    .visita-fecha {
+        min-width: 70px;
+        padding: 0.8rem;
+    }
+
+    .visita-fecha-dia {
+        font-size: 1.5rem;
+    }
+}

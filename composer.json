@@ -1,0 +1,19 @@
+{
+    "name": "daniel/alcafe",
+    "description": "Gestión de máquinas de vending TFG",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Daniel\\Alcafe\\Controllers\\": "src/controllers/",
+            "Daniel\\Alcafe\\Models\\": "src/models/",
+            "Daniel\\Alcafe\\Config\\": "src/config/",
+            "Daniel\\Alcafe\\Database\\": "src/database/",
+            "Daniel\\Alcafe\\Helpers\\": "src/helpers/",
+            "Daniel\\Alcafe\\Entities\\": "src/entities/"
+        }
+    },
+    "require": {
+        "monolog/monolog": "^3.10"
+    }
+}
