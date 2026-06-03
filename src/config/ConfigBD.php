@@ -9,7 +9,7 @@ class ConfigBD{
     public static $USER_BD ;        
     public static $PASSWORD_BD;  
     
-    public static function int() {
+    public static function init() {
         self::$SERVER_NAME_BD = getenv('SERVER_NAME_BD') ?: "localhost";
         self::$SERVER_PORT_BD = getenv('SERVER_PORT_BD') ?: "3306";
         self::$DB_NAME        = getenv('DB_NAME') ?: "alcafe";
@@ -17,3 +17,5 @@ class ConfigBD{
         self::$PASSWORD_BD    = getenv('PASSWORD_BD') ?: "";
     }
 }
+
+ConfigBD::init();
