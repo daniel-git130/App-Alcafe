@@ -9,6 +9,7 @@ use Daniel\Alcafe\Helpers\Authentication;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ALCAFÉ - Gestión de Máquinas</title>
     <link rel="stylesheet" href="<?= Parameters::$BASE_URL ?>assets/css/styles.css">
+    <link rel="stylesheet" href="<?= Parameters::$BASE_URL ?>assets/css/programadas.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <script src="<?= \Daniel\Alcafe\config\Parameters::$BASE_URL ?>assets/js/main.js"></script>
 </head>

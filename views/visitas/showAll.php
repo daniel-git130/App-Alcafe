@@ -74,14 +74,15 @@
 
                 <div class="form-group">
                     <label for="idMaquinaProgramar">Máquina</label>
-                    <select id="idMaquinaProgramar" name="idMaquinaProgramar" 
-                            onchange="calcularFecha()" required>
+                    <select id="idMaquinaProgramar" name="idMaquinaProgramar" required>
                         <option value="">Seleccione una máquina...</option>
-                        <?php if ($maquinas): ?>
-                            <?php foreach ($maquinas as $maquina): ?>
-                                <option value="<?= $maquina->id ?>" 
-                                        data-semanas="<?= $maquina->cadaXsemanas ?>">
-                                    <?= htmlspecialchars($maquina->nombre ?? 'Máquina #' . $maquina->id) ?>
+                        <?php if (!empty($maquinasProgramar)): ?>
+                            <?php foreach ($maquinasProgramar as $m): ?>
+                                <option value="<?= $m->idMaquina ?>" 
+                                    data-semanas="<?= (int) $m->cadaXsemanas ?>"
+                                    data-base="<?= $m->ultimaVisita ? htmlspecialchars(substr($m->ultimaVisita, 0, 10)) : '' ?>"
+                                     <?= (($maquinaProgramar ?? null) == $m->idMaquina) ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($m->nombreMaquina ?? 'Máquina #' . $m->idMaquina) ?>
                                 </option>
                             <?php endforeach; ?>
                         <?php endif; ?>

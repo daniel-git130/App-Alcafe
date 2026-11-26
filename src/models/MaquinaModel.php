@@ -171,6 +171,64 @@ class MaquinaModel extends Model {
         $this->log->error("MaquinaModel. Método getProximasVisitas: " . $e->getMessage());
         return NULL;
     }
-}
+    }
+
+    /**
+    * Visitas programadas cuya próxima fecha cae dentro del mes indicado (formato Y-m).
+    */
+    public function getProgramadasDelMes(string $mes) {
+    try {
+        $consulta = "SELECT m.id AS idMaquina, m.nombre AS nombreMaquina, m.cadaXsemanas AS cadaXsemanas,
+                            c.nombre AS nombreCliente, MAX(v.fecha) AS ultimaVisita,
+                            DATE_ADD(MAX(v.fecha), INTERVAL m.cadaXsemanas WEEK) AS proximaVisita
+                     FROM maquina m
+                     LEFT JOIN maquina_centro mc ON (m.id = mc.idMaquina AND mc.fechaFin IS NULL)
+                     LEFT JOIN centro ce ON (mc.idCentro = ce.id)
+                     LEFT JOIN cliente c ON (ce.idCliente = c.id)
+                     LEFT JOIN visita v ON (m.id = v.idMaquina)
+                     GROUP BY m.id
+                     HAVING DATE_FORMAT(proximaVisita, '%Y-%m') = :mes
+                     ORDER BY proximaVisita ASC";
+
+        $sentencia = $this->conn->prepare($consulta);
+        $sentencia->setFetchMode(\PDO::FETCH_OBJ);
+        $sentencia->execute([':mes' => $mes]);
+        return $sentencia->fetchAll();
+
+    } catch (\PDOException $e) {
+        $this->log->error("MaquinaModel. Método getProgramadasDelMes: " . $e->getMessage());
+        return NULL;
+    }
+    }
+
+    /**
+    * Visitas vencidas (fecha anterior a hoy) que NO pertenecen al mes indicado,
+    * para que no se pierdan de vista al cambiar de mes.
+        */
+    public function getVencidasFueraDelMes(string $mes) {
+    try {
+        $consulta = "SELECT m.id AS idMaquina, m.nombre AS nombreMaquina, m.cadaXsemanas AS cadaXsemanas,
+                            c.nombre AS nombreCliente, MAX(v.fecha) AS ultimaVisita,
+                            DATE_ADD(MAX(v.fecha), INTERVAL m.cadaXsemanas WEEK) AS proximaVisita
+                     FROM maquina m
+                     LEFT JOIN maquina_centro mc ON (m.id = mc.idMaquina AND mc.fechaFin IS NULL)
+                     LEFT JOIN centro ce ON (mc.idCentro = ce.id)
+                     LEFT JOIN cliente c ON (ce.idCliente = c.id)
+                     LEFT JOIN visita v ON (m.id = v.idMaquina)
+                     GROUP BY m.id
+                     HAVING proximaVisita < CURDATE()
+                        AND DATE_FORMAT(proximaVisita, '%Y-%m') <> :mes
+                     ORDER BY proximaVisita ASC";
+
+        $sentencia = $this->conn->prepare($consulta);
+        $sentencia->setFetchMode(\PDO::FETCH_OBJ);
+        $sentencia->execute([':mes' => $mes]);
+        return $sentencia->fetchAll();
+
+    } catch (\PDOException $e) {
+        $this->log->error("MaquinaModel. Método getVencidasFueraDelMes: " . $e->getMessage());
+        return NULL;
+    }
+    }
 }
 ?>

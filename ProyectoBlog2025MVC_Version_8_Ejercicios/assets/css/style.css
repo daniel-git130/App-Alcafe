@@ -1,0 +1,829 @@
+/* =========================================
+   VARIABLES Y CONFIGURACIÓN BASE
+   ========================================= */
+:root {
+    --primary-color: #6c5ce7;    /* Morado moderno */
+    --accent-color: #00cec9;     /* Turquesa vibrante */
+    --bg-dark: #2d3436;          /* Gris casi negro */
+    --bg-light: #f0f2f5;         /* Gris muy claro para fondo */
+    --text-main: #2d3436;
+    --text-light: #f5f6fa;
+    --white: #ffffff;
+    --border-color: #dee2e6;
+    
+    /* Colores para botones y estados */
+    --color-naranja: #ff9f43;
+    --color-verde: #28c76f;
+    --color-azul: #48dbfb;
+    --color-rojo: #ff6b6b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   CABECERA (HEADER)
+   ========================================= */
+.main-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: var(--white);
+    padding: 3rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.main-header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* =========================================
+   NAVEGACIÓN RESPONSIVE
+   ========================================= */
+.navbar {
+    background-color: var(--bg-dark);
+    padding: 0.8rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.group-main, .group-auth {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+.nav-separator {
+    display: none; /* Solo visible en móvil */
+}
+
+/* Menú Hamburguesa (Bocadillo) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+
+.bar {
+    width: 28px;
+    height: 3px;
+    background-color: var(--white);
+    margin: 4px 0;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* =========================================
+   BOTONES PERSONALIZADOS
+   ========================================= */
+.boton {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 10px;
+    text-decoration: none !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    color: var(--white) !important;
+    text-align: center;
+}
+
+.boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    filter: brightness(1.1);
+}
+
+.boton-naranja { background-color: var(--color-naranja); }
+.boton-verde   { background-color: var(--color-verde); }
+.boton-azul    { background-color: var(--color-azul); }
+.boton-rojo    { background-color: var(--color-rojo); }
+
+/* =========================================
+   TABLAS MODERNAS
+   ========================================= */
+.table-container {
+    overflow-x: auto;
+    margin: 25px 0;
+    background: var(--white);
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: transparent;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+tr:hover {
+    background-color: #f8f9ff;
+}
+
+/* =========================================
+   FORMULARIOS (LOGIN Y REGISTRO)
+   ========================================= */
+.form-container {
+    max-width: 450px;
+    margin: 50px auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.form-container h2 {
+    margin-bottom: 30px;
+    color: var(--primary-color);
+    text-align: center;
+    font-weight: 700;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--bg-dark);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fdfdff;
+}
+
+.btn-block {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+}
+
+/* =========================================
+   CONTENIDO Y FOOTER
+   ========================================= */
+.main-content {
+    flex: 1;
+    padding: 3rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.main-footer {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-top: auto;
+}
+
+/* =========================================
+   MEDIA QUERIES (RESPONSIVE)
+   ========================================= */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--bg-dark);
+        position: absolute;
+        top: 60px;
+        left: 0;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .group-main, .group-auth {
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .nav-separator {
+        display: block;
+        width: 100%;
+        border-top: 1px solid #444;
+        margin: 10px 0;
+    }
+
+    .main-header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* =========================================
+   TARJETAS DE ENTRADAS (POST CARDS)
+   ========================================= */
+
+/* Tarjeta de entrada (clase genérica) */
+.post-card-NO {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.post-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary-color); /* Detalle de color lateral */
+    transition: transform 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.post-card h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.post-card p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.post-card .meta-info {
+    font-size: 0.85rem;
+    color: #888;
+    display: flex;
+    gap: 15px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+
+
+
+/* =========================================
+   ESTILOS DEL DESPLEGABLE (DROPDOWN)
+   ========================================= */
+
+/* El botón que muestra el nombre del usuario */
+.dropdown-trigger {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.dropdown-trigger:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Flecha del dropdown */
+.arrow {
+    width: 0; 
+    height: 0; 
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid white;
+    transition: transform 0.3s;
+}
+
+/* Contenedor de las opciones */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none; /* Oculto por defecto */
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1100;
+    list-style: none;
+    padding: 10px 0;
+}
+
+/* Clase para mostrar con JS */
+.dropdown-content.show {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.dropdown-content li a {
+    color: var(--bg-dark) !important;
+    padding: 12px 20px;
+    display: block;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.dropdown-content li a:hover {
+    background-color: #f8f9ff;
+    color: var(--primary-color) !important;
+}
+
+.dropdown-content hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 5px 0;
+}
+
+.logout-link {
+    color: var(--color-rojo) !important;
+    font-weight: 600;
+}
+
+/* Ajustes para el modo móvil (Mismo estilo que el menú bocadillo) */
+@media (max-width: 768px) {
+    .dropdown {
+        width: 100%;
+    }
+    
+    .dropdown-content {
+        position: static; /* En móvil se despliega hacia abajo, no flota */
+        width: 100%;
+        box-shadow: none;
+        background-color: rgba(255,255,255,0.05);
+        margin-top: 10px;
+    }
+
+    .dropdown-content li a {
+        color: white !important;
+    }
+
+    .dropdown-trigger {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Mejora para botones pequeños dentro de tablas */
+td .boton {
+    min-width: 80px;
+    margin: 2px 0;
+}
+
+/* Alineación de celdas de acción */
+th:last-child, td:last-child {
+    width: 200px; /* Espacio fijo para que los botones no se amontonen */
+}
+
+/* Efecto de confirmación visual para el botón de borrar */
+.boton-rojo:active {
+    background-color: #d63031;
+    transform: scale(0.95);
+}
+
+
+
+/* =========================================
+   ESTILOS DEL BUSCADOR
+   ========================================= */
+.search-section {
+    margin-bottom: 25px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.search-input {
+    flex: 1;
+    border: 2px solid #eee;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fdfdff;
+}
+
+@media (max-width: 480px) {
+    .search-box {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+/* =========================================
+   GESTIÓN DE ENTRADAS (NUEVAS CLASES)
+   ========================================= */
+
+/* Layout de la cabecera */
+.management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.title-primary {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+/* Etiquetas de categoría (Badges) */
+.badge {
+    background-color: #eee;
+    color: #555;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* Alineación y celdas */
+.text-center {
+    text-align: center;
+}
+
+.actions-cell {
+    width: 200px;
+}
+
+.actions-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Botones pequeños para tablas */
+.btn-sm {
+    padding: 6px 15px;
+    font-size: 0.85rem;
+    min-width: 80px;
+}
+
+/* Estilo para las celdas de título */
+.title-cell {
+    font-weight: 500;
+    color: var(--bg-dark);
+}
+
+/* Ajustes Responsive para la cabecera */
+@media (max-width: 600px) {
+    .management-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+/* =========================================
+   ESTILOS PARA FORMULARIO DE ENTRADAS
+   ========================================= */
+
+/* Contenedor más ancho para redacción */
+.form-container-wide {
+    max-width: 800px;
+    margin: 40px auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.form-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Estilos específicos para Textarea */
+textarea {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical; /* Permite cambiar tamaño solo hacia abajo */
+    min-height: 200px;
+    transition: all 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fdfdff;
+}
+
+/* Estilos para el Select */
+select {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--white);
+    cursor: pointer;
+    appearance: none; /* Quitamos la flecha por defecto de algunos navegadores */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236c5ce7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+    transition: all 0.3s;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Fila de acciones */
+.form-actions-row {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.form-actions-row .boton {
+    flex: 1; /* Los botones ocupan el mismo ancho */
+}
+
+/* Ajuste responsive para los botones */
+@media (max-width: 480px) {
+    .form-actions-row {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
+/* =========================================
+   ESTILOS DEL MODAL
+   ========================================= */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6); /* Fondo oscuro traslúcido */
+    backdrop-filter: blur(5px); /* Efecto de desenfoque muy moderno */
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 15% auto;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    animation: zoomIn 0.3s ease-out;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.text-error { color: var(--color-rojo); font-weight: 700; }
+.border-rojo { border-top: 5px solid var(--color-rojo); }
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+
+
+/* =========================================
+   NOTIFICACIONES TOAST (FLASH MESSAGES)
+   ========================================= */
+
+/* Contenedor principal para centrarlo arriba */
+.toast-container {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    width: 90%;
+    max-width: 420px;
+    pointer-events: none; /* Permite hacer clic a través del contenedor si no hay toast */
+}
+
+/* La tarjeta de notificación */
+.toast {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+    pointer-events: auto; /* El usuario puede interactuar con el toast */
+    animation: toastIn 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* Variantes de color */
+.toast-exito { border-left: 6px solid #2ecc71; color: #2ecc71; }
+.toast-error { border-left: 6px solid #e74c3c; color: #e74c3c; }
+
+.toast-icon {
+    font-size: 1.6rem;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-title {
+    display: block;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.toast-message {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Barra de progreso inferior */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: rgba(0,0,0,0.05);
+}
+
+.toast-progress-bar {
+    height: 100%;
+    width: 100%;
+    background-color: currentColor; /* Usa el color de la clase .toast-exito/error */
+    animation: toastTimer 4s linear forwards;
+}
+
+/* Animaciones */
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(-100%); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastTimer {
+    from { width: 100%; }
+    to { width: 0%; }
+}
+
+
+
+.toast-container {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    /* Asegúrate de que no tenga transiciones globales que choquen */
+}
+
+/* Esta clase es el "plan B" si el JS no inyecta el estilo directamente */
+.toast-out {
+    opacity: 0 !important;
+    transform: translateX(-50%) translateY(-20px) !important;
+}
+
+.centrar{
+    margin: 10px auto;
+    text-align: center;
+}

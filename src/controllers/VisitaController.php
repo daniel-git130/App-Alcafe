@@ -28,9 +28,18 @@ class VisitaController {
         $visitasHoy = $visitaModel->getVisitasHoy();
         $maquinas   = $maquinaModel->getAll();
 
+        //maquinas con intervalo y ultima visita para la pestaña ProgramarVisita
+        $maquinasProgramar = $maquinaModel->getProximasVisitas() ?? null;
+
+        //Maquina recien visita para preseleccionarla
+        $maquinaProgramar = $_SESSION['maquinaProgramar'] ?? null;
+        unset($_SESSION['maquinaProgramar']);
+
         ViewController::show(__DIR__ . '/../../views/visitas/showAll.php', [
             'visitasHoy' => $visitasHoy,
-            'maquinas'   => $maquinas
+            'maquinas'   => $maquinas,
+            'maquinasProgramar' => $maquinasProgramar,
+            'maquinaProgramar'  => $maquinaProgramar
         ]);
     }
 
@@ -63,6 +72,9 @@ class VisitaController {
                     'tipo'    => 'exito',
                     'mensaje' => 'Visita registrada correctamente.'
                 ];
+
+                //Recordamos la maquina para que en la pestaña programar salga automaticamente
+                $_SESSION['maquinaProgramar'] = (int) $_POST['idMaquina'];
             } else {
                 $_SESSION['statusLastAction'] = [
                     'tipo'    => 'error',

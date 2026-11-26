@@ -1,0 +1,136 @@
+/* ========== VISITAS PROGRAMADAS (HOME) ========== */
+
+/* Navegación entre meses */
+.mes-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.mes-nav strong {
+    font-size: 1.15rem;
+    color: #3d2817;
+    min-width: 170px;
+    text-align: center;
+}
+
+.mes-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #faf8f5;
+    color: #8b6f47;
+    border: 2px solid #d4c4b0;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.mes-btn:hover {
+    background: #8b6f47;
+    color: white;
+    border-color: #8b6f47;
+}
+
+/* Aviso de visitas vencidas */
+.aviso-vencidas {
+    background: #fdf1ef;
+    border: 1px solid #f0c9c3;
+    border-left: 4px solid #c0392b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+}
+
+.aviso-vencidas-titulo {
+    color: #c0392b;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.aviso-vencidas ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.aviso-vencidas li {
+    background: white;
+    border: 1px solid #f0c9c3;
+    border-radius: 20px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.9rem;
+    color: #3d2817;
+}
+
+.aviso-vencidas li span {
+    color: #c0392b;
+    margin-left: 0.4rem;
+}
+
+/* Pestañas de semanas */
+.semanas-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.semana-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1rem;
+    background: white;
+    color: #3d2817;
+    border: 2px solid #d4c4b0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.semana-tab:hover {
+    border-color: #8b6f47;
+    background: #faf8f5;
+}
+
+.semana-tab.activa {
+    background: linear-gradient(135deg, #8b6f47 0%, #6b5437 100%);
+    color: white;
+    border-color: #8b6f47;
+}
+
+.semana-tab .badge-total {
+    background: #f0e8e0;
+    color: #3d2817;
+}
+
+.semana-tab.activa .badge-total {
+    background: white;
+    color: #6b5437;
+}
+
+/* Solo se ve el panel de la semana activa */
+.semana-panel {
+    display: none;
+}
+
+.semana-panel.activa {
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .semana-tab {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

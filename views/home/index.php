@@ -5,7 +5,15 @@ use Daniel\Alcafe\Config\Parameters;
 $totalMes        = $totalMes        ?? null;
 $mejorMaquina    = $mejorMaquina    ?? null;
 $peorMaquina     = $peorMaquina     ?? null;
-$proximasVisitas = $proximasVisitas ?? [];
+
+// Visitas programadas (las prepara HomeController)
+$semanas         = $semanas         ?? [];
+$semanaActiva    = $semanaActiva    ?? 1;
+$nombreMes       = $nombreMes       ?? '';
+$anioMes         = $anioMes         ?? '';
+$mesAnterior     = $mesAnterior     ?? date('Y-m');
+$mesSiguiente    = $mesSiguiente    ?? date('Y-m');
+$vencidas        = $vencidas        ?? [];
 
 ?>
 
@@ -45,57 +53,82 @@ $proximasVisitas = $proximasVisitas ?? [];
         Visitas Programadas
     </h3>
 
-    <?php if (!empty($proximasVisitas)): ?>
-        <table class="tabla-listado">
-            <thead>
-                <tr>
-                    <th>Máquina</th>
-                    <th>Cliente</th>
-                    <th>Última visita</th>
-                    <th>Próxima visita</th>
-                    <th>Estado</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($proximasVisitas as $v): 
-                
-                    $hoy     = new DateTime();
-                    $proxima = $v->proximaVisita ? new DateTime($v->proximaVisita) : null;
-                    $dias    = $proxima ? (int)$hoy->diff($proxima)->format('%r%a') : null;
-                ?>
-                <tr>
-                    <td><strong><?= htmlspecialchars($v->nombreMaquina ?? '-') ?></strong></td>
-                    <td><?= htmlspecialchars($v->nombreCliente ?? '-') ?></td>
-                    <td>
-                        <?= $v->ultimaVisita 
-                            ? date('d/m/Y', strtotime($v->ultimaVisita)) 
-                            : '<span class="sub-text">Sin visitas</span>' ?>
-                    </td>
-                    <td>
-                        <?= $proxima 
-                            ? $proxima->format('d/m/Y') 
-                            : '<span class="sub-text">Sin calcular</span>' ?>
-                    </td>
-                    <td>
-                        <?php if ($dias === null): ?>
-                            <span class="sub-text">-</span>
-                        <?php elseif ($dias < 0): ?>
-                            <span class="badge-visita urgente">Vencida hace <?= abs($dias) ?> días</span>
-                        <?php elseif ($dias === 0): ?>
-                            <span class="badge-visita urgente">Hoy</span>
-                        <?php elseif ($dias <= 7): ?>
-                            <span class="badge-visita pronto">En <?= $dias ?> días</span>
-                        <?php else: ?>
-                            <span class="badge-visita ok">En <?= $dias ?> días</span>
-                        <?php endif; ?>
-                    </td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php else: ?>
-        <p class="visitas-vacio">No hay visitas programadas.</p>
+    <!-- Navegación entre meses -->
+    <div class="mes-nav">
+        <a href="<?= Parameters::$BASE_URL ?>?controller=Home&action=index&mes=<?= $mesAnterior ?>"
+            class="mes-btn" title="Mes anterior">
+            <i class="bi bi-chevron-left"></i>
+        </a>
+        <strong><?= $nombreMes ?> <?= $anioMes ?></strong>
+        <a href="<?= Parameters::$BASE_URL ?>?controller=Home&action=index&mes=<?= $mesSiguiente ?>"
+        class="mes-btn" title="Mes siguiente">
+            <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+
+    <?php if (!empty($vencidas)): ?>
+        <p class="visitas-vacio" style="color:#c0392b;">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            Hay <?= count($vencidas) ?> visita(s) vencida(s) de otros meses:
+            <?php foreach ($vencidas as $v): ?>
+                <?= htmlspecialchars($v->nombreMaquina ?? '-') ?> (<?= date('d/m/Y', strtotime($v->proximaVisita)) ?>);
+            <?php endforeach; ?>
+        </p>
     <?php endif; ?>
+
+    <!-- Pestañas de semanas -->
+    <div class="semanas-tabs">
+        <?php foreach ($semanas as $n => $s): ?>
+            <button type="button"
+                    class="semana-tab <?= ($n == $semanaActiva) ? 'activa' : '' ?>"
+                    data-semana="<?= $n ?>">
+                <?= $nombreMes ?>, semana <?= $n ?> (<?= $s['inicio'] ?>-<?= $s['fin'] ?>)
+                <span class="badge-total"><?= count($s['visitas']) ?></span>
+            </button>
+        <?php endforeach; ?>
+    </div>
+
+    <!-- Un panel por semana; solo se ve el activo -->
+    <?php foreach ($semanas as $n => $s): ?>
+        <div class="semana-panel <?= ($n == $semanaActiva) ? 'activa' : '' ?>" id="semana-<?= $n ?>">
+            <?php if (!empty($s['visitas'])): ?>
+                <table class="tabla-listado">
+                    <thead>
+                        <tr>
+                            <th>Máquina</th>
+                            <th>Cliente</th>
+                            <th>Última visita</th>
+                            <th>Próxima visita</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($s['visitas'] as $v): ?>
+                            <tr>
+                                <td><strong><?= htmlspecialchars($v->nombreMaquina ?? '-') ?></strong></td>
+                                <td><?= htmlspecialchars($v->nombreCliente ?? '-') ?></td>
+                                <td><?= date('d/m/Y', strtotime($v->ultimaVisita)) ?></td>
+                                <td><?= date('d/m/Y', strtotime($v->proximaVisita)) ?></td>
+                                <td>
+                                    <?php if ($v->dias < 0): ?>
+                                        <span class="badge-visita urgente">Vencida hace <?= abs($v->dias) ?> días</span>
+                                    <?php elseif ($v->dias === 0): ?>
+                                        <span class="badge-visita urgente">Hoy</span>
+                                    <?php elseif ($v->dias <= 7): ?>
+                                        <span class="badge-visita pronto">En <?= $v->dias ?> días</span>
+                                    <?php else: ?>
+                                        <span class="badge-visita ok">En <?= $v->dias ?> días</span>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <p class="visitas-vacio">No hay visitas programadas esta semana.</p>
+            <?php endif; ?>
+        </div>
+    <?php endforeach; ?>
 </div>
 
 <!-- Sección Recaudación-->
@@ -153,3 +186,5 @@ $proximasVisitas = $proximasVisitas ?? [];
 
     </div>
 </div>
+
+<script src="<?= Parameters::$BASE_URL ?>assets/js/programadas.js"></script>
